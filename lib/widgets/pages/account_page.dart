@@ -40,8 +40,9 @@ class AccountPage extends HookConsumerWidget with BuildItem {
       return 0;
     }
     try {
+      final normalizedTime = serverTime.replaceAll(RegExp(r'\s+'), ' ');
       final format = DateFormat("EEE MMM dd HH:mm:ss yyyy");
-      final serverDateTime = format.parse(serverTime);
+      final serverDateTime = format.parse(normalizedTime);
       final now = DateTime.now();
       final difference = now.difference(serverDateTime);
       return difference.inSeconds;
