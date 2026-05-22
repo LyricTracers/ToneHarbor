@@ -66,7 +66,7 @@ final class StreamUrlProvider
   }
 }
 
-String _$streamUrlHash() => r'a67b7ff32b90fe1b40c130322df08f039a567043';
+String _$streamUrlHash() => r'ce46d12521370137fd4c99c661c87b852d5dcffa';
 
 final class StreamUrlFamily extends $Family
     with
@@ -145,7 +145,7 @@ final class CoverUrlBySongIdProvider
   }
 }
 
-String _$coverUrlBySongIdHash() => r'057a9925504dfed430adaf6e88871ad5cb505d3a';
+String _$coverUrlBySongIdHash() => r'604e512a6544ba9f7a0c620c3a45543f141ee751';
 
 final class CoverUrlBySongIdFamily extends $Family
     with $FunctionalFamilyOverride<FutureOr<String>, String> {

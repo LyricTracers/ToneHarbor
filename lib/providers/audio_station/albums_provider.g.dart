@@ -76,7 +76,7 @@ final class RandomAlbumsProvider
   }
 }
 
-String _$randomAlbumsHash() => r'dde7870352df5db633a71ee350c41247bd888438';
+String _$randomAlbumsHash() => r'e5397e1f4c0dc9205a6b73e3f519e78f03a17589';
 
 final class RandomAlbumsFamily extends $Family
     with
@@ -177,7 +177,7 @@ final class RecentAlbumsProvider
   }
 }
 
-String _$recentAlbumsHash() => r'06a92babf9b06109cfd716e10b9b53f47c050e0c';
+String _$recentAlbumsHash() => r'195ba093dc6578d3977c56267ef54c024d9bb012';
 
 final class RecentAlbumsFamily extends $Family
     with
@@ -285,7 +285,7 @@ final class ArtistAlbumsProvider
   }
 }
 
-String _$artistAlbumsHash() => r'18ad56232472e76973768352af4ad5f3285d887b';
+String _$artistAlbumsHash() => r'0daa9b82f6fab138a9cdd1edb0c4499b194af955';
 
 final class ArtistAlbumsFamily extends $Family
     with
@@ -409,7 +409,7 @@ final class SearchAlbumsProvider
   }
 }
 
-String _$searchAlbumsHash() => r'786b48731f48620f6de277250341155f1d57f6e4';
+String _$searchAlbumsHash() => r'68a4302b59f65f337557de4520f1b497a7863b51';
 
 final class SearchAlbumsFamily extends $Family
     with
@@ -510,7 +510,7 @@ final class AlbumsProvider
   }
 }
 
-String _$albumsHash() => r'655671a4434c256b8e22840a18d0992d6167fadb';
+String _$albumsHash() => r'83a43b0397dd452358853116c33e44d523fc6d4f';
 
 final class AlbumsFamily extends $Family
     with

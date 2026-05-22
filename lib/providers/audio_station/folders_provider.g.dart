@@ -60,7 +60,7 @@ final class FoldersProvider
   }
 }
 
-String _$foldersHash() => r'7a69f848d4033479af7aa8a030c3bb0234706578';
+String _$foldersHash() => r'd51a117df16aa6c1ecb3834602e56fad132fabd1';
 
 final class FoldersFamily extends $Family
     with

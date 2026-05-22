@@ -106,7 +106,7 @@ final class CurrentLyricsProvider
         argument: null,
         retry: null,
         name: r'currentLyricsProvider',
-        isAutoDispose: false,
+        isAutoDispose: true,
         dependencies: null,
         $allTransitiveDependencies: null,
       );
@@ -125,4 +125,4 @@ final class CurrentLyricsProvider
   }
 }
 
-String _$currentLyricsHash() => r'e169d40e4391f4a50b7a159db44d498360db537d';
+String _$currentLyricsHash() => r'fba261b0d40124457d451574d0dc1adba3507feb';

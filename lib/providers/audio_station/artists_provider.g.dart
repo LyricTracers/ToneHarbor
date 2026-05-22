@@ -59,7 +59,7 @@ final class SearchArtistProvider
   }
 }
 
-String _$searchArtistHash() => r'eb84f619d2fa1491fee8dd41abbebf286d4d31cc';
+String _$searchArtistHash() => r'3229dda483dd36ef5ad11024eed30e738b8f168a';
 
 final class SearchArtistFamily extends $Family
     with
@@ -218,7 +218,7 @@ final class ArtistsProvider
   }
 }
 
-String _$artistsHash() => r'350a48981d760c041a21dcbdb6e777972c72c24c';
+String _$artistsHash() => r'1aa9bb1b612f96e7bd644e59f74b2720dbecc031';
 
 final class ArtistsFamily extends $Family
     with

@@ -24,7 +24,11 @@ mixin PlayingDetailMix {
   ) {
     return Builder(
       builder: (context) {
-        final originalLyrics = ref.watch(currentLyricsProvider).value;
+        final lyricsAsync = ref.watch(currentLyricsProvider);
+        final originalLyrics =
+            (!lyricsAsync.isLoading && !lyricsAsync.isReloading)
+            ? lyricsAsync.value
+            : null;
         final translatedText = ref.watch(translateTextProvider).value;
 
         if (!showTranslated.value ||

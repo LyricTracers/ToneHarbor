@@ -464,7 +464,7 @@ final class CloudMusicPlaylistCatlistProvider
 }
 
 String _$cloudMusicPlaylistCatlistHash() =>
-    r'688d3618bcb891b5587fa68e46c589945a729069';
+    r'ca18376aabc307748c20aae4feed7924c4fd5300';
 
 final class CloudMusicPlaylistCatlistFamily extends $Family
     with

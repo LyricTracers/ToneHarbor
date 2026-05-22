@@ -16,23 +16,24 @@ Future<Lyrics?> getLyrics(
   String? title,
   String? artist,
 }) async {
+  logger.i('getLyrics songId: $songId, title: $title, artist: $artist');
   return await _requestLyrics(ref, songId, title: title, artist: artist);
 }
 
-@keepAlive
+@riverpod
 Future<Lyrics?> currentLyrics(Ref ref) async {
   final activeTrack = ref.watch(audioPlayerStateProvider).activeTrack;
-
+  logger.i('currentLyrics activeTrack: $activeTrack');
   if (activeTrack == null) {
     return null;
   }
 
-  final songId = activeTrack.id;
-  return await _requestLyrics(
-    ref,
-    songId,
-    title: activeTrack.title,
-    artist: activeTrack.artist,
+  return ref.watch(
+    getLyricsProvider(
+      songId: activeTrack.id,
+      title: activeTrack.title,
+      artist: activeTrack.artist,
+    ).future,
   );
 }
 

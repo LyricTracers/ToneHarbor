@@ -15,7 +15,6 @@ import 'package:toneharbor/services/audio_player/audio_player.dart';
 import 'package:toneharbor/utils/base_funs.dart';
 import 'package:toneharbor/utils/responsive.dart';
 import 'package:toneharbor/utils/use_progress.dart';
-import 'package:toneharbor/widgets/components/cloud_music_cover_image.dart';
 import 'package:toneharbor/widgets/components/track_cover_image.dart';
 import 'package:toneharbor/widgets/widgets.dart';
 
@@ -126,24 +125,26 @@ class BottomPlayer extends HookConsumerWidget {
     final isHovered = useState(false);
     final displayProgress = draggingProgress.value ?? progress;
 
-    final currentLyrics = ref.watch(currentLyricsProvider).value;
-    var currentLineLyrics = useState<String>(l10n.appTitle);
+    final lyricsAsync = ref.watch(currentLyricsProvider);
+    var currentLineLyrics = useState<String>(activeTrack.title);
 
     LyricsLine? currentLine;
-    if (currentLyrics != null) {
-      final lineIndex = currentLyrics.lineIndexAt(
-        position.inSeconds.toDouble(),
-      );
-      if (lineIndex != null &&
-          lineIndex >= 0 &&
-          lineIndex < currentLyrics.lines.length) {
-        currentLine = currentLyrics.lines[lineIndex];
+    if (!lyricsAsync.isLoading && !lyricsAsync.isReloading) {
+      final currentLyrics = lyricsAsync.value;
+      if (currentLyrics != null) {
+        final lineIndex = currentLyrics.lineIndexAt(
+          position.inSeconds.toDouble(),
+        );
+        if (lineIndex != null &&
+            lineIndex >= 0 &&
+            lineIndex < currentLyrics.lines.length) {
+          currentLine = currentLyrics.lines[lineIndex];
+        }
       }
     }
     if (currentLine != null && currentLine.content.isNotEmpty) {
       currentLineLyrics.value = currentLine.content;
-    }
-    if (currentLineLyrics.value.isEmpty) {
+    } else {
       currentLineLyrics.value = activeTrack.title;
     }
 

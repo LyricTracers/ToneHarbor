@@ -384,17 +384,12 @@ final class AuthHeadersProvider
 
 String _$authHeadersHash() => r'706b83e92dbff1fa816c2e09baf310f28f5877e3';
 
-/// 测试 QuickConnect ID 解析（用于测试连通性）
-
 @ProviderFor(quickConnectTest)
 final quickConnectTestProvider = QuickConnectTestFamily._();
-
-/// 测试 QuickConnect ID 解析（用于测试连通性）
 
 final class QuickConnectTestProvider
     extends $FunctionalProvider<AsyncValue<void>, void, FutureOr<void>>
     with $FutureModifier<void>, $FutureProvider<void> {
-  /// 测试 QuickConnect ID 解析（用于测试连通性）
   QuickConnectTestProvider._({
     required QuickConnectTestFamily super.from,
     required String super.argument,
@@ -440,8 +435,6 @@ final class QuickConnectTestProvider
 
 String _$quickConnectTestHash() => r'891f372edd2f2b56068bf411fdb5fac9d0f1430d';
 
-/// 测试 QuickConnect ID 解析（用于测试连通性）
-
 final class QuickConnectTestFamily extends $Family
     with $FunctionalFamilyOverride<FutureOr<void>, String> {
   QuickConnectTestFamily._()
@@ -452,8 +445,6 @@ final class QuickConnectTestFamily extends $Family
         $allTransitiveDependencies: null,
         isAutoDispose: true,
       );
-
-  /// 测试 QuickConnect ID 解析（用于测试连通性）
 
   QuickConnectTestProvider call(String quickConnectId) =>
       QuickConnectTestProvider._(argument: quickConnectId, from: this);
