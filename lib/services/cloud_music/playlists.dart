@@ -434,6 +434,7 @@ Future<CloudMusicPlaylistDataList> getPlaylistCatlist(
   required String cat,
   int limit = 50,
   int offset = 0,
+  int? updateTime = -1,
   Duration? cacheDuration = const Duration(minutes: 60),
 }) async {
   if (cat == "排行榜") {
@@ -476,6 +477,10 @@ Future<CloudMusicPlaylistDataList> getPlaylistCatlist(
   };
   if (cat != "精品歌单") {
     query['cat'] = cat;
+  } else {
+    if (updateTime != -1) {
+      query['before'] = updateTime.toString();
+    }
   }
 
   final cookieParams = CloudMusicAuth.getApiCookieParams();

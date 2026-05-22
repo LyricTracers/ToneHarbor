@@ -226,11 +226,21 @@ class CloudMusicPlaylistCatlist extends _$CloudMusicPlaylistCatlist
 
     final oldState = state.value;
     try {
+      int? updateTime;
+      if (cat == "精品歌单") {
+        if (currentPlaylists.isNotEmpty &&
+            currentPlaylists.last.updateTime != null) {
+          updateTime = currentPlaylists.last.updateTime;
+        } else {
+          return;
+        }
+      }
       final newState = await getPlaylistCatlist(
         ref,
         cat: cat,
         limit: limit,
         offset: currentPlaylists.length,
+        updateTime: updateTime,
         cacheDuration: duration,
       );
 
