@@ -128,6 +128,7 @@ Future<AuthResponse> fullLogin(
       }
     }
   }
+  final completer = Completer<void>();
   Future.microtask(() {
     ref
         .read(audioStationCookiesInfoProvider.notifier)
@@ -143,7 +144,9 @@ Future<AuthResponse> fullLogin(
     if (result.data?.synotoken != null) {
       ref.read(authTokenProvider.notifier).setAuthToken(result.data!.synotoken);
     }
+    completer.complete();
   });
+  await completer.future;
 
   return result;
 }
