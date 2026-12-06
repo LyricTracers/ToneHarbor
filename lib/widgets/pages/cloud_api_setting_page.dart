@@ -38,6 +38,14 @@ class CloudApiSettingPage extends HookConsumerWidget with BuildItem {
             _buildUrlSection(ref, l10n, colorScheme, multiplier),
             multiplier,
           ),
+          ...buildItem(
+            ref,
+            l10n,
+            colorScheme,
+            'API Token',
+            _buildApiTokenSection(ref, l10n, colorScheme, multiplier),
+            multiplier,
+          ),
           if (ref.watch(cloudMusicApiUrlsProvider).defaultUrl.isNotEmpty) ...[
             const SizedBox(height: 16),
             ...buildItem(
@@ -537,6 +545,74 @@ class CloudApiSettingPage extends HookConsumerWidget with BuildItem {
             ),
           ],
         );
+      },
+    );
+  }
+
+  Widget _buildApiTokenSection(
+    WidgetRef ref,
+    AppLocalizations l10n,
+    ColorScheme colorScheme,
+    double multiplier,
+  ) {
+    final token = SharedPreferencesUtils.getCloudMusicApiToken() ?? '';
+    return ListTile(
+      leading: Icon(Icons.key, color: colorScheme.primary),
+      title: const Text('API Token'),
+      subtitle: Text(
+        token.isEmpty ? '未设置（服务端未开启认证时留空）' : '已设置',
+        style: TextStyle(color: colorScheme.onSurfaceVariant),
+      ),
+      trailing: const Icon(Icons.edit),
+      onTap: () => _showApiTokenInputDialog(ref, colorScheme, token, l10n),
+    );
+  }
+
+  void _showApiTokenInputDialog(
+    WidgetRef ref,
+    ColorScheme colorScheme,
+    String currentToken,
+    AppLocalizations l10n,
+  ) {
+    final controller = TextEditingController(text: currentToken);
+    final context = ref.context;
+    showCommonDialog(
+      context: context,
+      colorScheme: colorScheme,
+      title: 'API Token',
+      contentBuilder: (innerContext) {
+        return Column(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            const Text(
+              '如果服务端设置了 API_TOKEN，这里填相同的值；留空则不发送认证头。',
+            ),
+            const SizedBox(height: 16),
+            TextField(
+              controller: controller,
+              decoration: InputDecoration(
+                hintText: '例如：a1b2c3d4e5f6...',
+                border: OutlineInputBorder(
+                  borderRadius: BorderRadius.circular(8),
+                ),
+                filled: true,
+                fillColor: colorScheme.surfaceContainerHighest.withValues(
+                  alpha: 0.5,
+                ),
+              ),
+            ),
+          ],
+        );
+      },
+      cancelText: l10n.cancel,
+      confirmText: l10n.confirm,
+      onConfirm: (innerContext) async {
+        await SharedPreferencesUtils.setCloudMusicApiToken(
+          controller.text.trim(),
+        );
+        if (innerContext.mounted) {
+          showSnackBar('API Token 已保存', innerContext, Colors.green);
+        }
       },
     );
   }

@@ -1179,7 +1179,7 @@ packages:
     source: hosted
     version: "4.1.0"
   rhttp:
-    dependency: "direct overridden"
+    dependency: "direct main"
     description:
       name: rhttp
       sha256: b111638045b730f825a85cb045017b5bd3dfb47b38e98eb293b0519ee6050f2e

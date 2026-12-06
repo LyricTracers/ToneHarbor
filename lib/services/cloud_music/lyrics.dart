@@ -1,6 +1,7 @@
 import 'package:hooks_riverpod/hooks_riverpod.dart';
 import 'package:lyricskit/lyricskit.dart';
 import 'package:toneharbor/init/initialized.dart';
+import 'package:toneharbor/services/cloud_music/cloud_music_http.dart';
 import 'package:toneharbor/models/cloud_music/cloud_music_models.dart';
 import 'package:toneharbor/providers/providers.dart';
 import 'package:toneharbor/utils/base_funs.dart';
@@ -29,7 +30,7 @@ Future<Lyrics?> getNetLyrics({
     return null;
   }
   try {
-    final response = await httpClientWrapper.get(
+    final response = await cloudMusicHttp.get(
       '${apiState.defaultUrl}/lyric/new',
       query: {'id': id},
       cancelToken: ref.cancelToken(),

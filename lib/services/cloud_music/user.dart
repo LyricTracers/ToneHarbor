@@ -2,6 +2,7 @@ import 'dart:convert';
 
 import 'package:riverpod_annotation/riverpod_annotation.dart';
 import 'package:toneharbor/init/initialized.dart';
+import 'package:toneharbor/services/cloud_music/cloud_music_http.dart';
 import 'package:toneharbor/models/cloud_music/cloud_music_models.dart';
 import 'package:toneharbor/providers/providers.dart';
 import 'package:toneharbor/services/cloud_music/cloud_music_auth.dart';
@@ -40,7 +41,7 @@ Future<CloudMusicUserData?> getUserInfo(
     }
   }
   try {
-    final response = await httpClientWrapper.get(
+    final response = await cloudMusicHttp.get(
       '${apiState.defaultUrl}/user/account',
       query: cookieParams,
       cancelToken: ref.cancelToken(),
@@ -144,7 +145,7 @@ Future<CloudMusicPlaylistDataList> getUserPlaylist(
       query.addAll(cookieParams);
     }
 
-    final response = await httpClientWrapper.get(
+    final response = await cloudMusicHttp.get(
       '${apiState.defaultUrl}/user/playlist',
       query: query,
       cancelToken: ref.cancelToken(),

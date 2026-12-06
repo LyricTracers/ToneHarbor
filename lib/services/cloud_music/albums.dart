@@ -1,5 +1,6 @@
 import 'package:hooks_riverpod/hooks_riverpod.dart';
 import 'package:toneharbor/init/initialized.dart';
+import 'package:toneharbor/services/cloud_music/cloud_music_http.dart';
 import 'package:toneharbor/models/cloud_music/cloud_music_models.dart';
 import 'package:toneharbor/providers/providers.dart';
 import 'package:toneharbor/services/cloud_music/cloud_music_auth.dart';
@@ -40,7 +41,7 @@ Future<CloudMusicAlbumDetailData?> cloudAlbumDetail(
     query.addAll(cookieParams);
   }
 
-  final response = await httpClientWrapper.get(
+  final response = await cloudMusicHttp.get(
     '${apiState.defaultUrl}/album',
     query: query,
     cancelToken: ref.cancelToken(),
@@ -122,7 +123,7 @@ Future<CloudAlbumListData> cloudAlbumNew(
     query.addAll(cookieParams);
   }
 
-  final response = await httpClientWrapper.post(
+  final response = await cloudMusicHttp.post(
     '${apiState.defaultUrl}/album/new',
     query: query,
     cancelToken: ref.cancelToken(),

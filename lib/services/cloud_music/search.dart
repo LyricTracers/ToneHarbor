@@ -2,6 +2,7 @@ import 'dart:convert';
 
 import 'package:hooks_riverpod/hooks_riverpod.dart';
 import 'package:toneharbor/init/initialized.dart';
+import 'package:toneharbor/services/cloud_music/cloud_music_http.dart';
 import 'package:toneharbor/models/cloud_music/cloud_music_models.dart';
 import 'package:toneharbor/providers/providers.dart';
 import 'package:toneharbor/services/cloud_music/cloud_music_auth.dart';
@@ -41,7 +42,7 @@ Future<CloudSearchData> searchSuggest(
   if (cookieParams.isNotEmpty) {
     queryParams.addAll(cookieParams);
   }
-  final response = await httpClientWrapper.get(
+  final response = await cloudMusicHttp.get(
     '${apiState.defaultUrl}/search/suggest',
     query: queryParams,
     cancelToken: ref.cancelToken(),
@@ -125,7 +126,7 @@ Future<List<String>?> searchHot(
 
   final queryParams = <String, String>{'randomCNIP': 'true'};
 
-  final response = await httpClientWrapper.get(
+  final response = await cloudMusicHttp.get(
     '${apiState.defaultUrl}/search/hot/detail',
     query: queryParams,
     cancelToken: ref.cancelToken(),
@@ -205,7 +206,7 @@ Future<CloudSongsListData> cloudSearchSongs(
   if (cookieParams.isNotEmpty) {
     queryParams.addAll(cookieParams);
   }
-  final response = await httpClientWrapper.get(
+  final response = await cloudMusicHttp.get(
     '${apiState.defaultUrl}/search',
     query: queryParams,
     cancelToken: ref.cancelToken(),
@@ -296,7 +297,7 @@ Future<CloudAlbumListData> cloudSearchAlbums(
   if (cookieParams.isNotEmpty) {
     queryParams.addAll(cookieParams);
   }
-  final response = await httpClientWrapper.get(
+  final response = await cloudMusicHttp.get(
     '${apiState.defaultUrl}/search',
     query: queryParams,
     cancelToken: ref.cancelToken(),
@@ -376,7 +377,7 @@ Future<CloudArtistListData> cloudSearchArtists(
   if (cookieParams.isNotEmpty) {
     queryParams.addAll(cookieParams);
   }
-  final response = await httpClientWrapper.get(
+  final response = await cloudMusicHttp.get(
     '${apiState.defaultUrl}/search',
     query: queryParams,
     cancelToken: ref.cancelToken(),
@@ -455,7 +456,7 @@ Future<CloudMusicPlaylistDataList> cloudSearchPlaylists(
   if (cookieParams.isNotEmpty) {
     queryParams.addAll(cookieParams);
   }
-  final response = await httpClientWrapper.get(
+  final response = await cloudMusicHttp.get(
     '${apiState.defaultUrl}/search',
     query: queryParams,
     cancelToken: ref.cancelToken(),

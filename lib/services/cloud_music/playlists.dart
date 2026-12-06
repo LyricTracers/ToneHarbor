@@ -2,6 +2,7 @@ import 'dart:convert';
 
 import 'package:hooks_riverpod/hooks_riverpod.dart';
 import 'package:toneharbor/init/initialized.dart';
+import 'package:toneharbor/services/cloud_music/cloud_music_http.dart';
 import 'package:toneharbor/l10n/app_localizations.dart';
 import 'package:toneharbor/models/audio_player/tone_harbor_track.dart';
 import 'package:toneharbor/models/cloud_music/cloud_music_models.dart';
@@ -49,7 +50,7 @@ Future<List<CloudMusicPlaylistData>> dailyRecommendPlaylist(
       query.addAll(cookieParams);
     }
 
-    final response = await httpClientWrapper.get(
+    final response = await cloudMusicHttp.get(
       '${apiState.defaultUrl}/recommend/resource',
       query: query,
       cancelToken: ref.cancelToken(),
@@ -152,7 +153,7 @@ Future<Map<String, dynamic>> _fetchPlaylistDetailJson(
     query.addAll(cookieParams);
   }
 
-  final response = await httpClientWrapper.get(
+  final response = await cloudMusicHttp.get(
     '${apiState.defaultUrl}/playlist/detail',
     query: query,
     cancelToken: ref.cancelToken(),
@@ -222,7 +223,7 @@ Future<List<CloudMusicSongData>> getTrackDetail(
       query.addAll(cookieParams);
     }
 
-    final response = await httpClientWrapper.get(
+    final response = await cloudMusicHttp.get(
       '${apiState.defaultUrl}/song/detail',
       query: query,
       cancelToken: ref.cancelToken(),
@@ -311,7 +312,7 @@ Future<List<CloudMusicPlaylistData>> recommendPlaylist(
     }
   }
   try {
-    final response = await httpClientWrapper.get(
+    final response = await cloudMusicHttp.get(
       '${apiState.defaultUrl}/personalized',
       query: {'limit': limit.toString(), 'randomCNIP': 'true'},
       cancelToken: ref.cancelToken(),
@@ -392,7 +393,7 @@ Future<CloudMusicPlaylistDataList> getToplist(
       return cached;
     }
   }
-  final response = await httpClientWrapper.get(
+  final response = await cloudMusicHttp.get(
     '${apiState.defaultUrl}/toplist',
     cancelToken: ref.cancelToken(),
   );
@@ -488,7 +489,7 @@ Future<CloudMusicPlaylistDataList> getPlaylistCatlist(
     query.addAll(cookieParams);
   }
 
-  final response = await httpClientWrapper.get(
+  final response = await cloudMusicHttp.get(
     cat == "精品歌单"
         ? '${apiState.defaultUrl}/top/playlist/highquality'
         : '${apiState.defaultUrl}/top/playlist',
@@ -578,7 +579,7 @@ Future<ToneHarborTrackObjectList> getDailyRecommend(
   if (cookieParams.isNotEmpty) {
     query.addAll(cookieParams);
   }
-  final response = await httpClientWrapper.get(
+  final response = await cloudMusicHttp.get(
     '${apiState.defaultUrl}/recommend/songs',
     cancelToken: ref.cancelToken(),
   );
@@ -655,7 +656,7 @@ Future<bool> updateTrackSongs(
       query.addAll(cookieParams);
     }
 
-    final response = await httpClientWrapper.get(
+    final response = await cloudMusicHttp.get(
       '${apiState.defaultUrl}/playlist/tracks',
       query: query,
     );
@@ -715,7 +716,7 @@ Future<bool> createCloudPlaylist(
       query.addAll(cookieParams);
     }
 
-    final response = await httpClientWrapper.get(
+    final response = await cloudMusicHttp.get(
       '${apiState.defaultUrl}/playlist/create',
       query: query,
     );
@@ -810,7 +811,7 @@ Future<ToneHarborTrackObjectList> getArtistAllSongs(
     query.addAll(cookieParams);
   }
 
-  final response = await httpClientWrapper.get(
+  final response = await cloudMusicHttp.get(
     '${apiState.defaultUrl}/artist/songs',
     query: query,
     cancelToken: ref.cancelToken(),

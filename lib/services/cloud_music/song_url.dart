@@ -1,5 +1,6 @@
 import 'package:riverpod_annotation/riverpod_annotation.dart';
 import 'package:toneharbor/init/initialized.dart';
+import 'package:toneharbor/services/cloud_music/cloud_music_http.dart';
 import 'package:toneharbor/providers/providers.dart';
 import 'package:toneharbor/services/cloud_music/cloud_music_auth.dart';
 import 'package:toneharbor/utils/base_funs.dart';
@@ -105,7 +106,7 @@ Future<CloudMusicSongUrlData?> getSongUrl(
   query['timestamp'] = DateTime.now().millisecondsSinceEpoch.toString();
 
   try {
-    final response = await httpClientWrapper.get(
+    final response = await cloudMusicHttp.get(
       '${apiState.defaultUrl}/song/url/v1',
       query: query,
       cancelToken: ref.cancelToken(),

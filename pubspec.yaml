@@ -4,7 +4,7 @@ description: "ToneHarbor · Your music, all in harbor."
 # pub.dev using `flutter pub publish`. This is preferred for private packages.
 publish_to: 'none' # Remove this line if you wish to publish to pub.dev
 
-version: 1.0.4+1
+version: 1.0.5
 
 environment:
   sdk: ^3.9.2
@@ -102,6 +102,7 @@ dependencies:
       url: https://github.com/LyricTracers/flutter_to_airplay.git
       ref: master
   flutter_inappwebview: ^6.1.5
+  rhttp: ^0.15.1
 
 dev_dependencies:
   flutter_test:

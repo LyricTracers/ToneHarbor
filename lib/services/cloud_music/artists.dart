@@ -1,5 +1,6 @@
 import 'package:hooks_riverpod/hooks_riverpod.dart';
 import 'package:toneharbor/init/initialized.dart';
+import 'package:toneharbor/services/cloud_music/cloud_music_http.dart';
 import 'package:toneharbor/models/audio_player/tone_harbor_track.dart';
 import 'package:toneharbor/models/cloud_music/cloud_music_models.dart';
 import 'package:toneharbor/providers/providers.dart';
@@ -42,7 +43,7 @@ Future<CloudMusicAristDetailData> cloudArtistDetail(
     query.addAll(cookieParams);
   }
 
-  final response = await httpClientWrapper.get(
+  final response = await cloudMusicHttp.get(
     '${apiState.defaultUrl}/artists',
     query: query,
     cancelToken: ref.cancelToken(),
@@ -117,7 +118,7 @@ Future<CloudMusicAristDetailData> cloudArtistAlbums(
     query.addAll(cookieParams);
   }
 
-  final response = await httpClientWrapper.get(
+  final response = await cloudMusicHttp.get(
     '${apiState.defaultUrl}/artist/album',
     query: query,
     cancelToken: ref.cancelToken(),
@@ -193,7 +194,7 @@ Future<List<CloudMusicArtistData>> toplistOfArtists(
       query.addAll(cookieParams);
     }
 
-    final response = await httpClientWrapper.get(
+    final response = await cloudMusicHttp.get(
       '${apiState.defaultUrl}/toplist/artist',
       query: query,
       cancelToken: ref.cancelToken(),
@@ -285,7 +286,7 @@ Future<List<CloudMusicArtistData>> similarArtists(
     query.addAll(cookieParams);
   }
 
-  final response = await httpClientWrapper.post(
+  final response = await cloudMusicHttp.post(
     '${apiState.defaultUrl}/simi/artist',
     query: query,
     cancelToken: ref.cancelToken(),
@@ -349,7 +350,7 @@ Future<ToneHarborTrackObjectList> cloudLikeList(Ref ref) async {
     query.addAll(cookieParams);
   }
 
-  final response = await httpClientWrapper.post(
+  final response = await cloudMusicHttp.post(
     '${apiState.defaultUrl}/likelist',
     query: query,
     cancelToken: ref.cancelToken(),
@@ -400,7 +401,7 @@ Future<bool> cloudLikeTrack(String trackId, bool isLike, Ref ref) async {
   query['id'] = trackId;
   query['like'] = isLike ? 'true' : 'false';
 
-  final response = await httpClientWrapper.post(
+  final response = await cloudMusicHttp.post(
     '${apiState.defaultUrl}/like',
     query: query,
     cancelToken: ref.cancelToken(),
@@ -474,7 +475,7 @@ Future<CloudArtistListData> cloudArtistListData(
     query.addAll(cookieParams);
   }
 
-  final response = await httpClientWrapper.post(
+  final response = await cloudMusicHttp.post(
     '${apiState.defaultUrl}/artist/list',
     query: query,
     cancelToken: ref.cancelToken(),

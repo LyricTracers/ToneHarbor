@@ -207,6 +207,17 @@ abstract class SharedPreferencesUtils {
     await sharedPreferences.setString(cloudMusicApiDefaultUrlKey, url);
   }
 
+  static String? getCloudMusicApiToken() =>
+      sharedPreferences.getString(cloudMusicApiTokenKey);
+
+  static Future<void> setCloudMusicApiToken(String token) async {
+    if (token.isEmpty) {
+      await sharedPreferences.remove(cloudMusicApiTokenKey);
+    } else {
+      await sharedPreferences.setString(cloudMusicApiTokenKey, token);
+    }
+  }
+
   static bool getUseCloudMusicApiAsHome() =>
       sharedPreferences.getBool(useCloudMusicApiAsHomeKey) ?? true;
 

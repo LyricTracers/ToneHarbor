@@ -152,9 +152,7 @@ class LoginLayout extends BaseBgLayout {
           invalidateApiCacheProvidersForWidget(ref);
           logger.i("登录成功");
           if (context.mounted) {
-            // ref.invalidate(authTokenProvider);
-            logger.i("登录成功，刷新token");
-            ref.invalidate(audioStationCookiesInfoProvider);
+            logger.i("登录成功，跳转主页");
             context.go('/');
           }
         }

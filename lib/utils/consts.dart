@@ -34,6 +34,7 @@ const String useCloudMusicApiAsHomeKey = 'use_cloud_music_api_as_home';
 const String cloudMusicLanguageKey = 'cloud_music_language';
 const String cloudMusicQualityKey = 'cloud_music_quality';
 const String cloudMusicCookiesKey = 'cloud_music_cookies';
+const String cloudMusicApiTokenKey = 'cloud_music_api_token';
 const String cloudMusicCategoryKey = 'cloud_music_category_list';
 
 // Aria2 settings
